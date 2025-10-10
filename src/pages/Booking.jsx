@@ -16,14 +16,14 @@ import {
   InputGroup,
   InputRightElement,
   IconButton,
+  Textarea,
 } from "@chakra-ui/react";
-import { LuHotel, LuBuilding2 } from "react-icons/lu";   // line-style hotel & apartment
-import { MdOutlineMeetingRoom } from "react-icons/md";   // line-style hall
-import { CalendarIcon } from "@chakra-ui/icons";         // for date picker icon
+import { LuHotel, LuBuilding2 } from "react-icons/lu"; // line-style hotel & apartment
+import { MdOutlineMeetingRoom } from "react-icons/md"; // line-style hall
+import { CalendarIcon } from "@chakra-ui/icons"; // for date picker icon
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "../datepicker-theme.css";
-
 
 export default function BookingPage() {
   const [fromDate, setFromDate] = useState(null);
@@ -33,6 +33,7 @@ export default function BookingPage() {
     name: "",
     mobile: "",
     aadhar: "",
+    address: "",
   });
 
   const toggleSelect = (id) => {
@@ -48,11 +49,13 @@ export default function BookingPage() {
       !customer.name ||
       !customer.mobile ||
       !customer.aadhar ||
+      !customer.address ||
       selected.length === 0
     ) {
       alert("Please fill all fields and select at least one option.");
       return;
     }
+
     console.log("Booking Data:", { fromDate, toDate, customer, selected });
     alert("Booking confirmed!");
   };
@@ -86,10 +89,9 @@ export default function BookingPage() {
 
   return (
     <Box>
-    <Heading size="lg" mb="6" color="brand.600">
-  Booking
-</Heading>
-
+      <Heading size="lg" mb="6" color="brand.600">
+        Booking
+      </Heading>
 
       <Flex gap="6" direction={{ base: "column", lg: "row" }}>
         {/* Left: Customer Info */}
@@ -159,6 +161,7 @@ export default function BookingPage() {
                   }
                 />
               </Box>
+
               <Box>
                 <Text fontWeight="bold">Mobile Number</Text>
                 <Input
@@ -170,6 +173,7 @@ export default function BookingPage() {
                   }
                 />
               </Box>
+
               <Box>
                 <Text fontWeight="bold">Aadhaar Number</Text>
                 <Input
@@ -181,6 +185,21 @@ export default function BookingPage() {
                   }
                 />
               </Box>
+
+              {/* ✅ New Address Field */}
+              <Box>
+                <Text fontWeight="bold">Address</Text>
+                <Textarea
+                  size="lg"
+                  placeholder="Enter full address"
+                  value={customer.address}
+                  onChange={(e) =>
+                    setCustomer({ ...customer, address: e.target.value })
+                  }
+                  rows={3}
+                  borderRadius="lg"
+                />
+              </Box>
             </VStack>
           </CardBody>
         </Card>
@@ -188,55 +207,54 @@ export default function BookingPage() {
         {/* Right: Room/Hall/Apartment */}
         <Card flex="1" shadow="xl" borderRadius="2xl">
           <CardBody>
-           <Heading size="md" mb="4" color="brand.500">
-  Select Rooms / Hall / Apartment
-</Heading>
+            {/* <Heading size="md" mb="4" color="brand.500">
+              Select Rooms / Hall / Apartment
+            </Heading> */}
 
-           <SimpleGrid columns={{ base: 2, sm: 3 }} spacing="4">
-  {assets.map((asset) => (
-    <Box
-      key={asset.id}
-      bgGradient={
-        selected.includes(asset.id)
-          ? asset.gradient
-          : "linear(to-br, gray.50, gray.100)"
-      }
-      color={selected.includes(asset.id) ? "white" : asset.color}
-      p="4"                 // reduced padding
-      textAlign="center"
-      rounded="lg"          // smaller radius
-      shadow={selected.includes(asset.id) ? "xl" : "sm"}
-      border={
-        selected.includes(asset.id)
-          ? "2px solid gold"
-          : "1px solid #e2e8f0"
-      }
-      cursor="pointer"
-      onClick={() => toggleSelect(asset.id)}
-      transition="0.3s"
-      _hover={{
-        transform: "scale(1.05)",
-        shadow: "lg",
-        borderColor: asset.color,
-      }}
-    >
-      <Icon
-        as={asset.icon}
-        boxSize={8}         // smaller icon size
-        mb="1"
-        color={selected.includes(asset.id) ? "white" : asset.color}
-      />
-      <Text
-        fontSize="sm"       // smaller font
-        fontWeight="600"
-        color={selected.includes(asset.id) ? "white" : "gray.700"}
-      >
-        {asset.label}
-      </Text>
-    </Box>
-  ))}
-</SimpleGrid>
-
+            <SimpleGrid columns={{ base: 2, sm: 3 }} spacing="4">
+              {assets.map((asset) => (
+                <Box
+                  key={asset.id}
+                  bgGradient={
+                    selected.includes(asset.id)
+                      ? asset.gradient
+                      : "linear(to-br, gray.50, gray.100)"
+                  }
+                  color={selected.includes(asset.id) ? "white" : asset.color}
+                  p="4"
+                  textAlign="center"
+                  rounded="lg"
+                  shadow={selected.includes(asset.id) ? "xl" : "sm"}
+                  border={
+                    selected.includes(asset.id)
+                      ? "2px solid gold"
+                      : "1px solid #e2e8f0"
+                  }
+                  cursor="pointer"
+                  onClick={() => toggleSelect(asset.id)}
+                  transition="0.3s"
+                  _hover={{
+                    transform: "scale(1.05)",
+                    shadow: "lg",
+                    borderColor: asset.color,
+                  }}
+                >
+                  <Icon
+                    as={asset.icon}
+                    boxSize={8}
+                    mb="1"
+                    color={selected.includes(asset.id) ? "white" : asset.color}
+                  />
+                  <Text
+                    fontSize="sm"
+                    fontWeight="600"
+                    color={selected.includes(asset.id) ? "white" : "gray.700"}
+                  >
+                    {asset.label}
+                  </Text>
+                </Box>
+              ))}
+            </SimpleGrid>
           </CardBody>
         </Card>
       </Flex>
