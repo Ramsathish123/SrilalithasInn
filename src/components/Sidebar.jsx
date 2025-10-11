@@ -1,42 +1,69 @@
 import React from "react";
-import { Box, VStack, Heading, Text, Button, useColorModeValue } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
-import { FiHome, FiCalendar, FiUser } from "react-icons/fi"; // FiCalendar for booking
+import { Box, VStack, Heading, Button, useColorModeValue } from "@chakra-ui/react";
+import { Link as RouterLink, useLocation } from "react-router-dom";
+import { FiHome, FiCalendar, FiUser, FiFileText } from "react-icons/fi";
 
 export default function Sidebar({ onClose }) {
   const bg = useColorModeValue("white", "gray.800");
+  const hoverBg = useColorModeValue("purple.100", "purple.700");
+  const location = useLocation();
+
+  const links = [
+    { name: "Home", path: "/", icon: <FiHome /> },
+    { name: "Booking", path: "/booking", icon: <FiCalendar /> },
+    { name: "Summary", path: "/summary", icon: <FiUser /> },
+    { name: "Report", path: "/report", icon: <FiFileText /> },
+    { name: "Expense", path: "/expense", icon: <FiCalendar /> },
+  ];
 
   return (
-    <Box w={{ base: "full", md: "260px" }} bg={bg} p="6" h="100vh">
-      <Heading size="md" mb="6">
-        SriLalitha's Inn
-      </Heading>
+    <Box
+      w={{ base: "full", md: "260px" }}
+      bg={bg}
+      p="6"
+      minH="150vh" // dynamically fits page height
+      boxShadow="xl"
+      display="flex"
+      flexDirection="column"
+      justifyContent="space-between"
+    >
+      <Box>
+        <Heading size="md" mb="6" color="purple.700">
+          SriLalitha's Inn
+        </Heading>
 
-      <VStack align="stretch" spacing="3">
-        <Button as={RouterLink} to="/" variant="ghost" justifyContent="flex-start" leftIcon={<FiHome />}>
-          Home
-        </Button>
+        <VStack align="stretch" spacing="3" overflowY="auto">
+          {links.map((link) => (
+            <Button
+              key={link.name}
+              as={RouterLink}
+              to={link.path}
+              variant={location.pathname === link.path ? "solid" : "ghost"}
+              bg={location.pathname === link.path ? "purple.600" : "transparent"}
+              color={location.pathname === link.path ? "white" : "purple.700"}
+              justifyContent="flex-start"
+              leftIcon={link.icon}
+              _hover={{
+                bg: location.pathname === link.path ? "purple.700" : hoverBg,
+                color: location.pathname === link.path ? "white" : "purple.800",
+              }}
+              borderRadius="lg"
+            >
+              {link.name}
+            </Button>
+          ))}
+        </VStack>
+      </Box>
 
-        <Button as={RouterLink} to="/booking" variant="ghost" justifyContent="flex-start" leftIcon={<FiCalendar />}>
-          Booking
-        </Button>
-
-        <Button as={RouterLink} to="/summary" variant="ghost" justifyContent="flex-start" leftIcon={<FiUser />}>
-          Summary
-        </Button>
-      </VStack>
-
+      {/* Optional Footer */}
       {/* <Box
         mt="8"
         p="4"
-        bgGradient="linear(to-br, teal.400, teal.500)"
+        bgGradient="linear(to-br, purple.400, purple.500)"
         color="white"
         borderRadius="lg"
       >
-        <Text fontWeight="bold">Upgrade to PRO</Text>
-        <Text fontSize="sm" opacity={0.9}>
-          Improve your development process with Horizon UI PRO.
-        </Text>
+        Footer content here
       </Box> */}
     </Box>
   );

@@ -1,9 +1,7 @@
 import React from "react";
 import {
   Flex,
-  Input,
   IconButton,
-  HStack,
   Avatar,
   useColorMode,
   Button,
@@ -15,31 +13,30 @@ import {
   MenuButton,
   MenuList,
   MenuItem,
+  VStack,
+  Text,
+  Divider,
+  HStack,
 } from "@chakra-ui/react";
-import { FiSearch, FiMoon, FiSun } from "react-icons/fi";
-import { HiMenuAlt3 } from "react-icons/hi"; // modern hamburger menu
-import { useNavigate } from "react-router-dom"; // ✅ for navigation
+import { FiMoon, FiSun } from "react-icons/fi";
+import { HiMenuAlt3 } from "react-icons/hi";
+import { useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
 
 export default function Topbar({ onLogout }) {
   const { colorMode, toggleColorMode } = useColorMode();
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const navigate = useNavigate(); // ✅ Hook for navigation
+  const navigate = useNavigate();
 
   const handleLogout = () => {
-    // ✅ Clear localStorage and reset auth
     localStorage.clear();
-
-    // ✅ Inform parent (App.jsx) to update state
     if (onLogout) onLogout();
-
-    // ✅ Redirect to login
     navigate("/login");
   };
 
   return (
     <>
-      <Flex justify="space-between" align="center" mb="6">
+      <Flex align="center" mb="6" px={2}>
         {/* Hamburger Menu for mobile */}
         <IconButton
           display={{ base: "block", md: "none" }}
@@ -49,26 +46,48 @@ export default function Topbar({ onLogout }) {
           variant="ghost"
         />
 
-        {/* Search Bar (hidden on mobile) */}
-        <Input placeholder="Search..." maxW="400px" bg="white" display={{ base: "none", md: "block" }} />
-
-        <HStack spacing="3">
-          <IconButton icon={<FiSearch />} aria-label="search" />
-
-          <Button onClick={toggleColorMode} leftIcon={colorMode === "light" ? <FiMoon /> : <FiSun />}>
+        {/* Spacer pushes right items to end */}
+        <Flex ml="auto" align="center" gap={3}>
+          {/* Theme Toggle */}
+          {/* <Button
+            onClick={toggleColorMode}
+            leftIcon={colorMode === "light" ? <FiMoon /> : <FiSun />}
+            size="sm"
+          >
             Theme
-          </Button>
+          </Button> */}
 
-          {/* Avatar Dropdown */}
+          {/* Professional Profile Avatar */}
           <Menu>
             <MenuButton>
-              <Avatar name="AP" size="sm" cursor="pointer" />
+              <HStack cursor="pointer" spacing={2}>
+                <Avatar
+                  size="md"
+                  name="Ravi Kumar"
+                  src="https://bit.ly/dan-abramov" // replace with user photo
+                />
+                <VStack align="start" spacing={0} display={{ base: "none", md: "flex" }}>
+                  <Text fontWeight="600" fontSize="sm">
+                    Ravi Kumar
+                  </Text>
+                  <Text fontSize="xs" color="gray.500">
+                    Admin
+                  </Text>
+                </VStack>
+              </HStack>
             </MenuButton>
             <MenuList>
+              <VStack align="start" spacing={1} px={4} py={3}>
+                <Text fontWeight="600">Ravi Kumar</Text>
+                <Text fontSize="sm" color="gray.500">
+                  Admin
+                </Text>
+              </VStack>
+              <Divider />
               <MenuItem onClick={handleLogout}>Logout</MenuItem>
             </MenuList>
           </Menu>
-        </HStack>
+        </Flex>
       </Flex>
 
       {/* Sidebar Drawer */}

@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { ChakraProvider, theme } from "@chakra-ui/react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/home";
+import ExpensePage from "./pages/Expense.Jsx";
+import Home from "./pages/Home";
 import BookingPage from "./pages/Booking";
 import BookingSummary from "./pages/BookingSummary";
 import Login from "./pages/Login";
+import ReportPage from "./pages/Report";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(localStorage.getItem("auth") === "true");
@@ -33,9 +35,11 @@ function App() {
               <Route index element={<Home />} />
               <Route path="booking" element={<BookingPage />} />
               <Route path="summary" element={<BookingSummary />} />
+              <Route path="report" element={<ReportPage />} />
+              <Route path="expense" element={<ExpensePage />} />
             </Route>
           ) : (
-            // Redirect all non-logged users to login page
+            // Redirect unauthenticated users to login page
             <Route path="*" element={<Navigate to="/login" replace />} />
           )}
         </Routes>

@@ -18,9 +18,9 @@ import {
   IconButton,
   Textarea,
 } from "@chakra-ui/react";
-import { LuHotel, LuBuilding2 } from "react-icons/lu"; // line-style hotel & apartment
-import { MdOutlineMeetingRoom } from "react-icons/md"; // line-style hall
-import { CalendarIcon } from "@chakra-ui/icons"; // for date picker icon
+import { LuHotel, LuBuilding2 } from "react-icons/lu";
+import { MdOutlineMeetingRoom } from "react-icons/md";
+import { CalendarIcon } from "@chakra-ui/icons";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "../datepicker-theme.css";
@@ -60,28 +60,27 @@ export default function BookingPage() {
     alert("Booking confirmed!");
   };
 
-  // Elegant hotel options
   const assets = [
     ...Array.from({ length: 10 }, (_, i) => ({
       id: `room${i + 1}`,
       label: `Room ${i + 1}`,
       icon: LuHotel,
-      color: "teal.500",
-      gradient: "linear(to-br, teal.400, teal.600)",
+      color: "purple.500",
+      gradient: "linear(to-br, purple.400, purple.600)",
     })),
     {
       id: "hall",
       label: "Conference Hall",
       icon: MdOutlineMeetingRoom,
-      color: "purple.500",
-      gradient: "linear(to-br, purple.400, pink.500)",
+      color: "pink.500",
+      gradient: "linear(to-br, pink.400, purple.500)",
     },
     {
       id: "apartment",
       label: "Service Apartment",
       icon: LuBuilding2,
       color: "orange.500",
-      gradient: "linear(to-br, orange.400, red.500)",
+      gradient: "linear(to-br, orange.400, pink.500)",
     },
   ];
 
@@ -89,18 +88,18 @@ export default function BookingPage() {
 
   return (
     <Box>
-      <Heading size="lg" mb="6" color="brand.600">
+      <Heading size="lg" mb="6" color="purple.700">
         Booking
       </Heading>
 
       <Flex gap="6" direction={{ base: "column", lg: "row" }}>
         {/* Left: Customer Info */}
-        <Card flex="1" shadow="xl" borderRadius="2xl">
+        <Card flex="1" shadow="xl" borderRadius="2xl" bg="white">
           <CardBody>
             <VStack align="stretch" spacing="5">
               <HStack spacing="4">
                 <Box flex="1">
-                  <Text fontWeight="bold">From Date</Text>
+                  <Text fontWeight="bold" color="purple.700">From Date</Text>
                   <InputGroup>
                     <DatePicker
                       selected={fromDate}
@@ -125,7 +124,7 @@ export default function BookingPage() {
                 </Box>
 
                 <Box flex="1">
-                  <Text fontWeight="bold">To Date</Text>
+                  <Text fontWeight="bold" color="purple.700">To Date</Text>
                   <InputGroup>
                     <DatePicker
                       selected={toDate}
@@ -151,7 +150,7 @@ export default function BookingPage() {
               </HStack>
 
               <Box>
-                <Text fontWeight="bold">Customer Name</Text>
+                <Text fontWeight="bold" color="purple.700">Customer Name</Text>
                 <Input
                   size="lg"
                   placeholder="Enter name"
@@ -163,7 +162,7 @@ export default function BookingPage() {
               </Box>
 
               <Box>
-                <Text fontWeight="bold">Mobile Number</Text>
+                <Text fontWeight="bold" color="purple.700">Mobile Number</Text>
                 <Input
                   size="lg"
                   placeholder="Enter mobile"
@@ -175,7 +174,7 @@ export default function BookingPage() {
               </Box>
 
               <Box>
-                <Text fontWeight="bold">Aadhaar Number</Text>
+                <Text fontWeight="bold" color="purple.700">Aadhaar Number</Text>
                 <Input
                   size="lg"
                   placeholder="Enter Aadhaar No"
@@ -186,9 +185,8 @@ export default function BookingPage() {
                 />
               </Box>
 
-              {/* ✅ New Address Field */}
               <Box>
-                <Text fontWeight="bold">Address</Text>
+                <Text fontWeight="bold" color="purple.700">Address</Text>
                 <Textarea
                   size="lg"
                   placeholder="Enter full address"
@@ -205,12 +203,8 @@ export default function BookingPage() {
         </Card>
 
         {/* Right: Room/Hall/Apartment */}
-        <Card flex="1" shadow="xl" borderRadius="2xl">
+        <Card flex="1" shadow="xl" borderRadius="2xl" bg="white">
           <CardBody>
-            {/* <Heading size="md" mb="4" color="brand.500">
-              Select Rooms / Hall / Apartment
-            </Heading> */}
-
             <SimpleGrid columns={{ base: 2, sm: 3 }} spacing="4">
               {assets.map((asset) => (
                 <Box
@@ -227,7 +221,7 @@ export default function BookingPage() {
                   shadow={selected.includes(asset.id) ? "xl" : "sm"}
                   border={
                     selected.includes(asset.id)
-                      ? "2px solid gold"
+                      ? "2px solid purple"
                       : "1px solid #e2e8f0"
                   }
                   cursor="pointer"
@@ -236,7 +230,7 @@ export default function BookingPage() {
                   _hover={{
                     transform: "scale(1.05)",
                     shadow: "lg",
-                    borderColor: asset.color,
+                    borderColor: "purple.400",
                   }}
                 >
                   <Icon
@@ -262,10 +256,10 @@ export default function BookingPage() {
       {/* Confirm Button */}
       <Box mt="6">
         <Button
-          bgGradient="linear(to-r, teal.400, teal.600)"
+          bgGradient="linear(to-r, purple.400, purple.600)"
           color="white"
           size="lg"
-          _hover={{ bgGradient: "linear(to-r, teal.500, teal.700)" }}
+          _hover={{ bgGradient: "linear(to-r, purple.500, purple.700)" }}
           onClick={handleBooking}
         >
           Confirm Booking
